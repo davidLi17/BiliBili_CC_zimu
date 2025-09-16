@@ -1,0 +1,37 @@
+{
+  "name": "bilibili-cc-subtitle-tool",
+  "version": "1.0.0",
+  "description": "Bilibili CC字幕工具 - TypeScript重构版",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run build:watch",
+    "build": "bun run build:clean && bun run build:userscript",
+    "build:clean": "rm -rf dist",
+    "build:userscript": "bun run build:ts && bun run build:metadata",
+    "build:ts": "bun build src/main.ts --outdir=dist --target=browser --format=iife --minify",
+    "build:metadata": "bun scripts/build-metadata.ts",
+    "build:watch": "bun --watch src/main.ts",
+    "lint": "eslint src --ext .ts,.tsx",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "bilibili",
+    "subtitle",
+    "cc",
+    "userscript",
+    "typescript"
+  ],
+  "author": "indefined",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.5.0",
+    "@types/tampermonkey": "^5.0.3",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.45.0",
+    "typescript": "^5.1.6"
+  },
+  "dependencies": {
+    "bun": "^1.0.0"
+  }
+}
