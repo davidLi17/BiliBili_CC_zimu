@@ -1,8 +1,8 @@
 export interface DialogConfig {
-  title: string;
+  title?: string;
   width?: string;
   height?: string;
-  position?: 'center' | 'top' | 'bottom';
+  position?: "center" | "top" | "bottom";
   draggable?: boolean;
   resizable?: boolean;
 }

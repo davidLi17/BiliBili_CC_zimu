@@ -1,36 +1,67 @@
 {
+  // 编译器选项配置，用于设置 TypeScript 编译器的行为
   "compilerOptions": {
+    // 指定编译目标为 ECMAScript 2020
     "target": "ES2020",
+    // 指定模块系统为 ESNext（最新 ES 模块）
     "module": "ESNext",
+    // 使用 bundler 的模块解析策略
     "moduleResolution": "bundler",
+    // 允许从 TypeScript 文件中导入其他 TypeScript 文件
     "allowImportingTsExtensions": true,
+    // 不生成输出文件，只进行类型检查
     "noEmit": true,
+    // 启用所有严格类型检查选项
     "strict": true,
+    // 跳过库文件的类型检查，加快编译速度
     "skipLibCheck": true,
+    // 强制文件名大小写一致性，避免不同操作系统下的问题
     "forceConsistentCasingInFileNames": true,
+    // 允许从没有默认导出的模块中默认导入
     "allowSyntheticDefaultImports": true,
+    // 提供与 CommonJS 模块的互操作性
     "esModuleInterop": true,
+    // 确保每个文件可以作为独立模块编译
     "isolatedModules": true,
+    // 生成对应的 .d.ts 声明文件
     "declaration": true,
+    // 生成声明文件的 sourcemap，便于调试
     "declarationMap": true,
+    // 生成 JavaScript 的 sourcemap 文件，便于调试
     "sourceMap": true,
+    // 指定要包含在编译中的库文件
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "types": ["tampermonkey", "node"],
+    // 包含的全局类型定义
+    "types": ["tampermonkey", "node", "bun"],
+    // 解析非相对模块名的基准目录
     "baseUrl": "src",
+    // 路径映射配置，设置模块别名到实际路径的映射
     "paths": {
+      // @/* 映射到 src/* 目录
       "@/*": ["*"],
+      // @/types/* 映射到 src/types/* 目录
       "@/types/*": ["types/*"],
+      // @/utils/* 映射到 src/utils/* 目录
       "@/utils/*": ["utils/*"],
+      // @/encoder/* 映射到 src/encoder/* 目录
       "@/encoder/*": ["encoder/*"],
+      // @/decoder/* 映射到 src/decoder/* 目录
       "@/decoder/*": ["decoder/*"],
+      // @/players/* 映射到 src/players/* 目录
       "@/players/*": ["players/*"],
+      // @/api/* 映射到 src/api/* 目录
       "@/api/*": ["api/*"],
+      // @/ui/* 映射到 src/ui/* 目录
       "@/ui/*": ["ui/*"]
     }
   },
+  // 包含在编译中的文件模式
   "include": ["src/**/*", "scripts/**/*"],
+  // 排除在编译之外的文件目录
   "exclude": ["node_modules", "dist"],
+  // ts-node 配置选项（用于直接运行 TypeScript 文件）
   "ts-node": {
+    // 启用 ESM 模块支持
     "esm": true
   }
 }

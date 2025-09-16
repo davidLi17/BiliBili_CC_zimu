@@ -507,7 +507,6 @@ export class BilibiliSubtitleTool {
       this.subtitleButton.remove();
     }
 
-    // 清理其他资源...
   }
 }
 

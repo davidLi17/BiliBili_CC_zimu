@@ -2,9 +2,22 @@
  * DOM 工具函数
  */
 
+// 扩展的元素配置接口，支持字符串类型的 style
+type ElementConfig<T = HTMLElement> = {
+  [K in keyof T]?: K extends 'style' ? string | CSSStyleDeclaration : T[K];
+} & {
+  style?: string | CSSStyleDeclaration;
+  className?: string;
+  onclick?: ((this: GlobalEventHandlers, ev: MouseEvent) => any) | null;
+  innerHTML?: string;
+  innerText?: string;
+  title?: string;
+  disabled?: boolean;
+};
+
 export function createElement<T extends keyof HTMLElementTagNameMap>(
   tagName: T,
-  config?: Partial<HTMLElementTagNameMap[T]>,
+  config?: ElementConfig<HTMLElementTagNameMap[T]>,
   appendTo?: HTMLElement
 ): HTMLElementTagNameMap[T] {
   const element = document.createElement(tagName);
@@ -13,7 +26,7 @@ export function createElement<T extends keyof HTMLElementTagNameMap>(
     Object.assign(element, config);
 
     // 处理样式
-    if (config.style && typeof config.style === 'string') {
+    if (config.style && typeof config.style === "string") {
       element.style.cssText = config.style;
     }
 
@@ -37,12 +50,17 @@ export function createElement<T extends keyof HTMLElementTagNameMap>(
 
 export function setElement(
   element: HTMLElement,
-  config: Partial<HTMLElement>
+  config: ElementConfig<HTMLElement>
 ): void {
-  Object.assign(element, config);
+  // 处理 style 属性特殊情况
+  const { style, ...restConfig } = config;
 
-  if (config.style && typeof config.style === 'string') {
-    element.style.cssText = config.style;
+  Object.assign(element, restConfig);
+
+  if (style && typeof style === "string") {
+    element.style.cssText = style;
+  } else if (style) {
+    Object.assign(element.style, style);
   }
 }
 
